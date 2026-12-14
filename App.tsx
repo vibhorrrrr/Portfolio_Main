@@ -255,7 +255,7 @@ const App: React.FC = () => {
             <footer className="py-12 text-center text-slate-400 dark:text-neutral-600 text-xs font-mono relative z-10 flex flex-col gap-2">
                 <p>SYSTEM STATUS: ONLINE</p>
                 <p className="opacity-50 tracking-widest">{time.toISOString().split('.')[0].replace('T', ' ')} UTC</p>
-                <p>© 2025 Vibhor Joshi. All Reasoning Modules Active.</p>
+                <p>© {new Date().getFullYear()} Vibhor Joshi · <a href="mailto:jvibhor74@gmail.com" className="hover:underline">jvibhor74@gmail.com</a></p>
             </footer>
 
           </div>

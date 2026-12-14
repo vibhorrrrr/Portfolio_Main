@@ -2,7 +2,7 @@
 import React from 'react';
 import { PROJECTS, SOCIAL_LINKS } from '../constants';
 import { motion } from 'framer-motion';
-import { Linkedin, Github, Gamepad2 } from 'lucide-react';
+import { Linkedin, Github, Gamepad2, Mail } from 'lucide-react';
 
 interface SidebarProps {
   activeId: string;
@@ -64,6 +64,13 @@ const Sidebar: React.FC<SidebarProps> = ({ activeId, onNavigate, onOpenGame }) =
                  aria-label="GitHub"
                >
                  <Github size={20} />
+               </a>
+               <a
+                 href={SOCIAL_LINKS.email}
+                 className="text-slate-400 dark:text-neutral-600 hover:text-blue-600 dark:hover:text-neural transition-colors"
+                 aria-label="Email"
+               >
+                 <Mail size={20} />
                </a>
                
                <div className="w-[1px] h-4 bg-slate-300 dark:bg-neutral-800"></div>
