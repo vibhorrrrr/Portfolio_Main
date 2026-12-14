@@ -5,29 +5,38 @@ import { Briefcase, Calendar, MapPin, GitCommit, ArrowRight, CheckCircle2 } from
 const ExperienceSection: React.FC = () => {
   const workHistory = [
     {
-      role: "AI Research Engineer",
+      role: "Founding AI Engineer",
       org: "GENAAR",
-      location: "Remote",
-      period: "2025.12 — Present",
-      description: "Engineered the core architecture of a Stochastic Decision Support System, designed to model complex, non-linear market dynamics. Collaborated directly with technical leadership (Senior Researcher from Google DeepMind) to translate theoretical concepts from Game Theory and Causal Inference into a scalable, production-grade simulation engine.",
+      location: "Hybrid",
+      period: "2026.06 — 2026.09",
+      description: "Built GENAAR's 7-phase causal decision engine end to end, then ran it on a live pilot with an Indian D2C beauty brand selling across Amazon, Flipkart and Meesho. The engine answers \"what happens if we do X?\" with distributions, not point guesses, and its LLM layer never generates a number.",
       achievements: [
-        "Causal Graph Architecture: Implemented Directed Acyclic Graphs (DAGs) to explicitly model cause-and-effect relationships, reducing LLM hallucinations.",
-        "Stochastic Search Logic: Designed custom Monte Carlo Tree Search (MCTS) algorithms to navigate high-dimensional state spaces.",
-        "Agentic Workflow Design: Developed modular Agent-Based Modeling (ABM) systems using LLMs and graph orchestration.",
-        "Probabilistic Risk Modeling: Engineered statistical modules to compute confidence intervals (P10/P50/P90) and survival distributions.",
-        "Computational Optimization: Refactored the primary simulation loop to optimize memory management and concurrency."
+        "Causal engine: PC / FCI / Granger discovery into a weighted DAG, per-customer SCMs (OLS + Bayesian PyMC), 10,000-sample Monte Carlo do-calculus and MCTS planning of multi-month Decision Contracts.",
+        "Validation layer: P10/P50/P90 survival outcomes, ROI-ranked leverage sweeps and a refutation harness gating every causal edge at ≥85% robustness.",
+        "Pilot insight: a promotion calendar built only from public sale dates lifted revenue-model R² from 0.01 to 0.30; ad budgets were chasing sales, not driving them.",
+        "Hidden economics: derived a 34% effective marketplace take rate from settlement data (0% stated commission), turning Amazon ads from profitable to loss-making.",
+        "Engine quality: fixed 6+ defects (AOV aggregation, accounting-identity edges, price-field units), cutting spurious causal edges from 33 to 2."
       ],
-      tags: ["Causal Inference", "Monte Carlo", "LLMs", "Agentic Workflows", "NumPy"],
-      highlight: "Stochastic Decision System"
+      tags: ["Causal Inference", "PyMC", "Monte Carlo", "MCTS", "Claude API"],
+      highlight: "Spurious edges 33 → 2"
     },
     {
-      role: "Data Analyst & ML Engineer",
+      role: "AI Engineering Intern",
+      org: "GENAAR",
+      location: "Remote",
+      period: "2025.12 — 2026.06",
+      description: "Unified messy multi-platform exports (Amazon, Flipkart, Shopify, Meta and Google Ads) into modelling datasets with ad-spend lags and event-calendar features, sanity-checked SCM fits and ran refutation QA before pilot onboarding.",
+      tags: ["Data Engineering", "Causal QA", "Python"],
+      highlight: "375K+ rows unified"
+    },
+    {
+      role: "ML & Data Science Intern",
       org: "Spedite",
       location: "Nagpur, India",
       period: "2023.10 — 2024.03",
       description: "Deployed predictive logic for logistics optimization. Engineered stochastic models utilizing Gradient Boosting to minimize entropy in delivery cost estimation. Optimized hyperparameters to handle variable traffic and efficiency constraints.",
       tags: ["Predictive Modeling", "Gradient Boosting", "Python"],
-      highlight: "Reduced MAE by 15%"
+      highlight: "RMSE −15–20%"
     }
   ];
 
