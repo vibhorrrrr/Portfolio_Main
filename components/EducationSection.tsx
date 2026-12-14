@@ -6,10 +6,19 @@ import { GraduationCap, BookOpen, Database, Award } from 'lucide-react';
 const EducationSection: React.FC = () => {
   const education = [
     {
+      id: "UMR",
+      role: "M.Sc. Data Science",
+      org: "Philipps-Universität Marburg, Germany",
+      period: "2026.10 — Present",
+      description: "Graduate study in statistical learning, causal inference and probabilistic modelling.",
+      modules: ["Statistical Learning", "Causal Inference", "Probabilistic Modelling", "Machine Learning"],
+      status: "In progress"
+    },
+    {
       id: "IIIT-H",
       role: "Minors in Modern Machine Learning",
       org: "IIIT Hyderabad",
-      period: "2023.08 — 2025.08",
+      period: "2023.08 — 2024.11",
       description: "Advanced research track specializing in Deep Neural Networks and Probabilistic Methods.",
       modules: [
         "Deep Learning", 
@@ -24,7 +33,7 @@ const EducationSection: React.FC = () => {
       id: "GHRCE",
       role: "B.Tech, Data Science",
       org: "G.H. Raisoni College of Engineering",
-      period: "2022.10 — 2026.06",
+      period: "2022.09 — 2026.05",
       description: "Foundation in Big Data Computing and Next-Gen Database Management.",
       modules: [
         "Data Structures & Algorithms", 
@@ -35,7 +44,7 @@ const EducationSection: React.FC = () => {
         "Artificial Intelligence",
         "Cloud Computing"
       ],
-      status: "CGPA: 8.57"
+      status: "CGPA: 8.61 / 10"
     }
   ];
 

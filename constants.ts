@@ -3,7 +3,7 @@ import { SystemProject, ResearchPaper } from './types';
 
 export const HERO_TEXT = {
   headline: "I architect simulations that reason under uncertainty.",
-  subtext: "Simulation Engineer · Computational Research · AI Systems"
+  subtext: "M.Sc. Data Science @ Philipps-Universität Marburg · Causal ML · Simulation"
 };
 
 export const ABOUT_TEXT = {
@@ -13,7 +13,8 @@ export const ABOUT_TEXT = {
 
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/vibhorjoshi",
-  github: "https://github.com/vibhorrrrr"
+  github: "https://github.com/vibhorrrrr",
+  email: "mailto:jvibhor74@gmail.com"
 };
 
 export const PROJECTS: SystemProject[] = [
@@ -21,9 +22,9 @@ export const PROJECTS: SystemProject[] = [
     id: "second-order",
     title: "SecondOrder Simulation",
     philosophy: "In complex systems, first-order thinking is how you lose.",
-    description: "A next-generation business simulation engine that models the true physics of decision-making. Unlike naive financial models, SecondOrder simulates 2nd and 3rd order systemic feedback loops i.e. competitor responses, talent flight, and brand erosion. Powered by Google Gemini 2.0 and Monte Carlo engines, it generates probability-weighted futures (P10/P50/P90) to quantify the survival rate of strategic decisions.",
-    capabilities: ["Monte Carlo Simulation", "MCTS Decision Trees", "Gemini 2.0 Integration"],
-    techStack: ["Python", "FastAPI", "React", "NumPy"],
+    description: "A stock-and-flow simulator of a SaaS company with five switchable feedback loops: channel saturation, word of mouth, capacity strain, morale and competitor response. Loop ablation on shared random scenarios splits every decision into first-, second- and third-order effects that sum exactly to the net. Doubling a seed company's ad spend adds $480k on paper, loses $912k to feedback, and cuts 18-month survival from 62% to 9%.",
+    capabilities: ["Monte Carlo (common random numbers)", "Loop-ablation attribution", "Successive-halving optimizer"],
+    techStack: ["TypeScript", "React", "Vite", "Vitest"],
     repoUrl: "https://github.com/vibhorrrrr/SecondOrder"
   },
   {
@@ -70,6 +71,24 @@ export const PROJECTS: SystemProject[] = [
     capabilities: ["Agent-Based Modeling", "System Dynamics", "Pareto Optimization"],
     techStack: ["Python", "Simulation", "Matplotlib"],
     repoUrl: "https://github.com/vibhorrrrr/dating-retention-lab"
+  },
+  {
+    id: "fintel",
+    title: "Fintel: NIFTY 50 Quant Research",
+    philosophy: "A forecast without a distribution is an opinion.",
+    description: "Quant research for every NIFTY 50 stock, refreshed daily from NSE data: five-factor percentile scores, a three-model fair-value ensemble with a reverse DCF, 2,000-path block-bootstrap risk ranges, and a walk-forward momentum backtest (20.0% CAGR vs 8.9% for the index) that lists its own biases.",
+    capabilities: ["Cross-sectional factor model", "Reverse DCF", "Block bootstrap", "Walk-forward backtest"],
+    techStack: ["TypeScript", "Next.js", "Vitest", "GitHub Actions"],
+    repoUrl: "https://github.com/vibhorrrrr/fintel-ai"
+  },
+  {
+    id: "sfd",
+    title: "Solar Flare Detector (Aditya-L1)",
+    philosophy: "Space weather gives minutes of warning. Use them.",
+    description: "An end-to-end space-weather pipeline on ISRO Aditya-L1 telemetry: 1 Hz ingestion, a physics solver that turns SoLEXS X-ray fluxes into plasma temperature and GOES-equivalent flux, flare nowcasting, and forecasting with a blended PyTorch LSTM and gradient-boosted model. Kolmogorov-Smirnov feature-drift and TSS concept-drift monitoring, Prometheus metrics and a live WebSocket dashboard. Built with Agilesh23.",
+    capabilities: ["Physics-based preprocessing", "LSTM + XGBoost forecasting", "Drift monitoring (KS, TSS)", "Real-time WebSockets"],
+    techStack: ["Python", "PyTorch", "FastAPI", "SQLite"],
+    repoUrl: "https://github.com/Agilesh23/SFD-Solar-Flare-Detector"
   },
   {
     id: "seq2seq",

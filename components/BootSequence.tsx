@@ -16,7 +16,7 @@ const BootSequence: React.FC<BootSequenceProps> = ({ onComplete }) => {
     "Calibrating physics engine...",
     "Mounting data pipelines...",
     "Authenticating: Vibhor Joshi...",
-    "Identity Verified: Lead Architect",
+    "Profile: M.Sc. Data Science, Marburg",
     "Pre-caching Monte Carlo paths...",
     "System ready."
   ];
