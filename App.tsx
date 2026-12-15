@@ -31,6 +31,8 @@ import CounterfactualVisual from './components/InteractiveModules/Counterfactual
 import PlaceboVisual from './components/InteractiveModules/PlaceboVisual';
 import DatingVisual from './components/InteractiveModules/DatingVisual';
 import SecondOrderVisual from './components/InteractiveModules/SecondOrderVisual';
+import FintelVisual from './components/InteractiveModules/FintelVisual';
+import SolarFlareVisual from './components/InteractiveModules/SolarFlareVisual';
 
 const App: React.FC = () => {
   const [booted, setBooted] = useState(false);
@@ -197,6 +199,8 @@ const App: React.FC = () => {
                         onOpenDeepDive={() => setModalProject(project)}
                     >
                         {project.id === 'second-order' && <SecondOrderVisual />}
+                        {project.id === 'fintel' && <FintelVisual />}
+                        {project.id === 'sfd' && <SolarFlareVisual />}
                         {project.id === 'vajra' && <VajraLogic />}
                         {project.id === 'f1-strategy' && <F1Strategy />}
                         {project.id === 'counterfactual-lab' && <CounterfactualVisual />}
