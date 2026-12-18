@@ -82,6 +82,15 @@ export const PROJECTS: SystemProject[] = [
     repoUrl: "https://github.com/vibhorrrrr/fintel-ai"
   },
   {
+    id: "omnitrix",
+    title: "Omnitrix Chronicles: Multiplayer Tabletop RPG",
+    philosophy: "The server rolls the dice. Nobody gets to fake a critical hit.",
+    description: "An open-source, D&D-style multiplayer RPG in the browser, playable live. Players build characters, unlock aliens and fight turn-based battles; a Game Master runs campaigns with narration, NPCs, quest chains, group encounters and rewards. Every roll and rule is resolved on the server, the shared campaign log is sequence-numbered so dropped clients recover exactly what they missed, and sign-in is throttled against password guessing. 118 tests, including a full campaign run.",
+    capabilities: ["Deterministic combat engine + enemy AI", "Realtime multiplayer (Socket.IO / HTTP polling)", "Server-authoritative dice", "Game Master tooling"],
+    techStack: ["TypeScript", "Next.js", "PostgreSQL", "Prisma", "Socket.IO"],
+    repoUrl: "https://github.com/vibhorrrrr/Omnitrix-Chronicles"
+  },
+  {
     id: "sfd",
     title: "Solar Flare Detector (Aditya-L1)",
     philosophy: "Space weather gives minutes of warning. Use them.",
