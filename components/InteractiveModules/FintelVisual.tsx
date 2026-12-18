@@ -52,7 +52,7 @@ const FintelVisual: React.FC = () => {
     <div className="w-full h-full bg-neutral-950 p-5 flex flex-col gap-4 font-mono text-xs text-neutral-300 overflow-hidden">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-neutral-500"><TrendingUp size={12} /> Factor model · NIFTY 50</div>
-        <a href="https://fintel-ai.onrender.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-amber-400 hover:text-amber-300">Live app <ExternalLink size={11} /></a>
+        <a href="https://fintel-vibhor.vercel.app" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-amber-400 hover:text-amber-300">Live app <ExternalLink size={11} /></a>
       </div>
       <div className="flex gap-2">
         {(Object.keys(STOCKS) as (keyof typeof STOCKS)[]).map((k) => (
