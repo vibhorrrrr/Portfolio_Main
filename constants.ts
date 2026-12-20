@@ -91,6 +91,15 @@ export const PROJECTS: SystemProject[] = [
     repoUrl: "https://github.com/vibhorrrrr/Omnitrix-Chronicles"
   },
   {
+    id: "shift",
+    title: "SHIFT: ML Model Stress Testing",
+    philosophy: "A test-set score tells you how a model does on yesterday's data.",
+    description: "Give SHIFT a dataset and a trained model and it finds where the model breaks. It applies seeded distribution shifts (noise, missing values, scale and mean shifts, unseen categories, subgroup and temporal splits), re-scores the model under each one and ranks the failures. KS and chi-square tests with Bonferroni correction, PSI and a domain-classifier AUC say whether a shift is detectable; calibration, confidence under shift and subgroup gaps say whether the model can be trusted. On the bundled breast-cancer model, F1 falls from 0.954 to 0.000 under a 2x unit change. CPU only, no external AI APIs, with a live web demo.",
+    capabilities: ["Seeded stress scenarios", "Covariate-shift testing (KS, chi-square, PSI, domain AUC)", "Calibration and subgroup analysis", "Streaming FastAPI engine"],
+    techStack: ["Python", "scikit-learn", "SciPy", "FastAPI", "React"],
+    repoUrl: "https://github.com/vibhorrrrr/SHIFT"
+  },
+  {
     id: "sfd",
     title: "Solar Flare Detector (Aditya-L1)",
     philosophy: "Space weather gives minutes of warning. Use them.",

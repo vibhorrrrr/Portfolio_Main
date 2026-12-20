@@ -34,6 +34,7 @@ import SecondOrderVisual from './components/InteractiveModules/SecondOrderVisual
 import FintelVisual from './components/InteractiveModules/FintelVisual';
 import OmnitrixVisual from './components/InteractiveModules/OmnitrixVisual';
 import SolarFlareVisual from './components/InteractiveModules/SolarFlareVisual';
+import ShiftVisual from './components/InteractiveModules/ShiftVisual';
 
 const App: React.FC = () => {
   const [booted, setBooted] = useState(false);
@@ -203,6 +204,7 @@ const App: React.FC = () => {
                         {project.id === 'fintel' && <FintelVisual />}
                         {project.id === 'omnitrix' && <OmnitrixVisual />}
                         {project.id === 'sfd' && <SolarFlareVisual />}
+                        {project.id === 'shift' && <ShiftVisual />}
                         {project.id === 'vajra' && <VajraLogic />}
                         {project.id === 'f1-strategy' && <F1Strategy />}
                         {project.id === 'counterfactual-lab' && <CounterfactualVisual />}
