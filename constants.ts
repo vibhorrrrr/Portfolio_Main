@@ -91,6 +91,15 @@ export const PROJECTS: SystemProject[] = [
     repoUrl: "https://github.com/vibhorrrrr/Omnitrix-Chronicles"
   },
   {
+    id: "twokey",
+    title: "twokey: The Two-Person Rule for AI Agents",
+    philosophy: "An agent should never be able to authorise its own actions.",
+    description: "An open-source Python library (pip install twokey-agents) that sits between an AI agent and its tools. The model only proposes a tool call; a deny-by-default gate checks the run budget, enabled tools, strict argument schemas, roles and business rules. Writes return a confirmation bound to a SHA-256 of the exact arguments (single use, tied to the user, expiring), run once with an idempotency key that is reconciled before any retry, and must pass an independent verifier that re-reads the result. Includes Claude and OpenAI adapters and an attack benchmark: a naive tool executor was harmed in 8 of 8 measured scenarios, twokey let 0 of 13 through.",
+    capabilities: ["Deny-by-default authorization", "Hash-bound human confirmation", "Idempotent writes + reconciliation", "Independent verification"],
+    techStack: ["Python", "Pydantic", "SQLite", "GitHub Actions"],
+    repoUrl: "https://github.com/vibhorrrrr/twokey"
+  },
+  {
     id: "shift",
     title: "SHIFT: ML Model Stress Testing",
     philosophy: "A test-set score tells you how a model does on yesterday's data.",
