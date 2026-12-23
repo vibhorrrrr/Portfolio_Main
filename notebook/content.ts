@@ -5,34 +5,35 @@ export type Featured = {
   id: string; name: string; kind: string; line: string; proof: string;
   cmd?: string; img?: string; alt?: string; note?: string; chart?: boolean; quote?: string;
   stack: string[]; links: [string, string][];
+  tint?: string; // panel colour behind the picture
 };
 
 export const FEATURED: Featured[] = [
-  { id: 'twokey', name: 'twokey', kind: 'Open-source Python library',
+  { id: 'twokey', tint: '#f6e7c3', name: 'twokey', kind: 'Open-source Python library',
     line: 'The two-person rule for AI agents. The model only proposes a tool call; a deny-by-default gate checks budget, tools, argument schemas and roles; writes wait for a person to confirm the exact action, run once, and an independent verifier checks the result.',
     proof: '0 of 13 attacks got through; a plain agent loop was harmed in 8 of 8 measured.', cmd: 'pip install twokey-agents',
     img: '/notebook/twokey-bench.png', alt: 'twokey attack benchmark: 13 scenarios, all blocked', note: '13 attacks, 0 got through',
     stack: ['Python', 'Pydantic', 'SQLite'], links: [['GitHub', 'https://github.com/vibhorrrrr/twokey'], ['PyPI', 'https://pypi.org/project/twokey-agents/']] },
-  { id: 'specdrift', name: 'specdrift', kind: 'GitHub Action and CLI',
+  { id: 'specdrift', tint: '#f9dccb', name: 'specdrift', kind: 'GitHub Action and CLI',
     line: 'Watches an upstream OpenAPI spec. When it changes, specdrift classifies every change, rewrites the mechanical breaks in your client code (moved endpoints, renamed fields and parameters), runs your tests and opens a pull request that explains the rest.',
     proof: 'In the demo, 5 of 7 breaking changes are fixed automatically and the other 2 are flagged with exact lines.', cmd: 'pip install specdrift-cli',
     img: '/notebook/specdrift-pr.png', alt: 'Pull request opened by specdrift listing fixed and flagged changes', note: 'the bot opened this PR by itself',
     stack: ['Python', 'GitHub Actions', 'Claude API'], links: [['GitHub', 'https://github.com/vibhorrrrr/specdrift'], ['Live demo PR', 'https://github.com/vibhorrrrr/specdrift-demo/pull/2']] },
-  { id: 'shift', name: 'SHIFT', kind: 'ML model stress testing',
+  { id: 'shift', tint: '#f3e2dd', name: 'SHIFT', kind: 'ML model stress testing',
     line: 'Give it a dataset and a trained model and it finds where the model breaks: seeded distribution shifts, re-scoring under each one, ranked failures, and tests that say whether a shift is even detectable. CPU only, no external AI APIs.',
     proof: 'On the bundled breast-cancer model, F1 falls from 0.954 to 0.000 under a 2x unit change.',
     img: '/notebook/shift-results.webp', alt: 'SHIFT results: verdict, headline numbers and ranked failures', note: 'F1 0.954 → 0.000 after a unit change',
     stack: ['Python', 'scikit-learn', 'SciPy', 'FastAPI'], links: [['Live demo', 'https://shift-ml.vercel.app'], ['GitHub', 'https://github.com/vibhorrrrr/SHIFT']] },
-  { id: 'second-order', name: 'SecondOrder', kind: 'Feedback-loop simulator',
+  { id: 'second-order', tint: '#dcebdc', name: 'SecondOrder', kind: 'Feedback-loop simulator',
     line: 'A stock-and-flow model of a SaaS company with five switchable feedback loops. Switching the loops off one by one splits any decision into first-, second- and third-order effects that add up exactly to the net.',
     proof: 'Doubling a seed company\'s ad spend adds $480k on paper, loses $912k to feedback, and cuts 18-month survival from 62% to 9%.',
     chart: true, stack: ['TypeScript', 'React', 'Vitest'], links: [['GitHub', 'https://github.com/vibhorrrrr/SecondOrder']] },
-  { id: 'fintel', name: 'Fintel', kind: 'Quant research for the NIFTY 50',
+  { id: 'fintel', tint: '#dbe6f3', name: 'Fintel', kind: 'Quant research for the NIFTY 50',
     line: 'Every NIFTY 50 stock, refreshed daily from NSE data: five-factor scores, a three-model fair-value ensemble with a reverse DCF, block-bootstrap risk ranges and a walk-forward backtest that checks whether the price factors actually worked.',
     proof: 'Every number traces back to real market data; the backtest is published next to the scores.',
     img: '/notebook/fintel-backtest.webp', alt: 'Fintel walk-forward backtest chart', note: 'does the factor actually work? checked here',
     stack: ['TypeScript', 'Next.js', 'GitHub Actions'], links: [['Live', 'https://fintel-vibhor.vercel.app'], ['GitHub', 'https://github.com/vibhorrrrr/fintel-ai']] },
-  { id: 'vajra', name: 'VAJRA', kind: 'Legal assistant on WhatsApp',
+  { id: 'vajra', tint: '#d9ece8', name: 'VAJRA', kind: 'Legal assistant on WhatsApp',
     line: 'A multilingual assistant that explains India\'s new criminal laws (BNS, BNSS, BSA) in plain language over WhatsApp, mapping each question to the legal sections it relies on.',
     proof: 'Retrieval-augmented generation over the statutes, with the cited section in every answer.',
     quote: 'Every answer cites the section of the law it used.',
@@ -42,11 +43,20 @@ export const FEATURED: Featured[] = [
 const FEATURED_IDS = new Set(FEATURED.map((f) => f.id));
 const firstSentence = (s: string) => (s.match(/^.*?[.!?](\s|$)/)?.[0] ?? s).trim();
 
-export const ARCHIVE = [
+// Pictures from each project's own interactive demo or screenshots (simulated data where the demo is a simulation).
+const ARCHIVE_IMAGES: Record<string, string | undefined> = {
+  'f1-strategy': '/notebook/archive/f1-strategy.webp', 'counterfactual-lab': '/notebook/archive/counterfactual-lab.webp',
+  'placebo-lab': '/notebook/archive/placebo-lab.webp', 'dating-lab': '/notebook/archive/dating-lab.webp',
+  sfd: '/notebook/archive/sfd.webp', 'agri-policy': '/notebook/archive/agri-policy.webp',
+  omnitrix: '/notebook/archive/omnitrix.webp', contractiq: '/notebook/archive/contractiq.webp',
+};
+
+export const ARCHIVE: { name: string; line: string; stack: string[]; url?: string; img?: string }[] = [
   ...PROJECTS.filter((p) => !FEATURED_IDS.has(p.id)).map((p) => ({
     name: p.title, line: firstSentence(p.description), stack: p.techStack.slice(0, 4), url: p.repoUrl,
+    img: ARCHIVE_IMAGES[p.id],
   })),
-  { name: 'ContractIQ', line: 'Contract risk review in the browser: maps every clause and flags one-sided terms with verbatim evidence.', stack: ['TypeScript', 'Next.js'], url: 'https://contractiq-vibhor.vercel.app' },
+  { name: 'ContractIQ', line: 'Contract risk review in the browser: maps every clause and flags one-sided terms with verbatim evidence.', stack: ['TypeScript', 'Next.js'], url: 'https://contractiq-vibhor.vercel.app', img: ARCHIVE_IMAGES.contractiq },
 ];
 
 export const RESEARCH_LIST = RESEARCH;

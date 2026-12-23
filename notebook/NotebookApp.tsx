@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LINKS, RESEARCH_LIST, type Featured } from './content';
+import { CareerGraph, ChatSketch, DagSketch, Dock, Sticker } from './Visuals';
 import './notebook.css';
 
 type Time = '30' | '5' | 'all';
@@ -52,9 +53,12 @@ const Entry: React.FC<{ w: Featured }> = ({ w }) => {
         <p className="stack">{w.stack.join(' · ')}</p>
         <Links links={w.links} />
       </div>
-      {w.chart ? <SketchChart /> : w.img ? (
-        <figure className="shot"><img src={w.img} alt={w.alt} loading="lazy" /><figcaption className="note">{w.note}</figcaption></figure>
-      ) : <div className="textonly">{w.quote}</div>}
+      <div className="panel" style={{ background: w.tint }}>
+        <span className="tab">{w.name}</span>
+        {w.chart ? <SketchChart /> : w.img ? (
+          <figure className="shot"><img src={w.img} alt={w.alt} loading="lazy" /><figcaption className="note">{w.note}</figcaption></figure>
+        ) : <ChatSketch />}
+      </div>
     </article>
   );
 };
@@ -110,6 +114,11 @@ export default function NotebookApp() {
             </ul>
             <p className="note n1">← flip the switch. n = 1, so treat the effect with care</p>
           </div>
+          <div className="hero-visual" hidden={split}>
+            <p className="note dock-note">my apps, more or less ↓</p>
+            <Dock items={FEATURED} />
+            <Sticker text="open to work in Germany" />
+          </div>
           <div className="effect" aria-live="polite" hidden={!split}>
             <p className="tl-label">Estimated effect</p>
             <p className="big">−3 projects</p>
@@ -143,6 +152,7 @@ export default function NotebookApp() {
 
         <section className="experience" data-min="5" id="experience">
           <h2>Experience</h2>
+          <CareerGraph />
           <ol>
             {EXPERIENCE.map((e) => (
               <li key={e.role + e.period}>
@@ -150,6 +160,7 @@ export default function NotebookApp() {
                 <h3>{e.role} · {e.org}</h3>
                 <p>{e.line}</p>
                 <p className="proof">{e.proof}</p>
+                {e.role === 'Founding AI Engineer' && <DagSketch />}
               </li>
             ))}
           </ol>
@@ -157,15 +168,20 @@ export default function NotebookApp() {
 
         <section className="archive" data-min="all" id="archive">
           <h2>More projects</h2>
-          <ul>
-            {ARCHIVE.map((a) => (
-              <li key={a.name}>
-                {a.url ? <a href={a.url} target="_blank" rel="noreferrer">{a.name}</a> : <strong>{a.name}</strong>}
-                <span>{a.line}</span>
-                <small>{a.stack.join(' · ')}</small>
-              </li>
-            ))}
+          <ul className="cards">
+            {ARCHIVE.map((a) => {
+              const body = (
+                <>
+                  <span className="thumb">{a.img ? <img src={a.img} alt="" loading="lazy" /> : <span className="initial" aria-hidden="true">{a.name.slice(0, 1)}</span>}</span>
+                  <strong>{a.name}</strong>
+                  <span>{a.line}</span>
+                  <small>{a.stack.join(' · ')}</small>
+                </>
+              );
+              return <li key={a.name}>{a.url ? <a className="card" href={a.url} target="_blank" rel="noreferrer">{body}</a> : <div className="card">{body}</div>}</li>;
+            })}
           </ul>
+          <p className="fineprint">Pictures are from each project's own demo; where the demo is a simulation, so are its numbers.</p>
         </section>
 
         <section className="research" data-min="all" id="research">
