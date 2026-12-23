@@ -88,8 +88,8 @@ export const EXPERIENCE = [
 
 export const EDUCATION = [
   ['M.Sc. Data Science', 'Philipps-Universität Marburg · 2026 – now'],
-  ['B.Tech, Data Science', 'G.H. Raisoni College of Engineering · CGPA 8.41/10 · 2022 – 2026'],
-  ['Minors in Modern Machine Learning', 'IIIT Hyderabad · 2023 – 2024'],
+  ['B.Tech, Data Science', 'G.H. Raisoni College of Engineering · CGPA 8.61/10 · 2022 – 2026'],
+  ['Minors in Modern Machine Learning', 'IIIT Hyderabad · Grade A · 2023 – 2024'],
 ];
 
 export const LINKS = {
