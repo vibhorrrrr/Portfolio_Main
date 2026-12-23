@@ -1,15 +1,18 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Layers, Database, Activity } from 'lucide-react';
+import { X, Layers, Activity, Github, FileText } from 'lucide-react';
+import type { SystemProject } from '../types';
 
 interface ModalProps {
-  isOpen: boolean;
   onClose: () => void;
-  title: string;
-  techStack: string[];
+  project: SystemProject | null;
 }
 
-const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, techStack }) => {
+// Shows only what each project actually is: its own description, capabilities, stack and links.
+const Modal: React.FC<ModalProps> = ({ onClose, project }) => {
+  const isOpen = Boolean(project);
+  const title = project?.title ?? '';
+  const techStack = project?.techStack ?? [];
   return (
     <AnimatePresence>
       {isOpen && (
@@ -32,7 +35,7 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, techStack }) => {
               {/* Header */}
               <div className="sticky top-0 bg-neutral-950/90 backdrop-blur border-b border-neutral-800 p-6 flex justify-between items-center z-10">
                   <div>
-                      <h3 className="text-xl font-bold text-white font-mono uppercase">System Architecture: {title}</h3>
+                      <h3 className="text-xl font-bold text-white">{title}</h3>
                       <div className="flex gap-2 mt-2">
                           {techStack.map(tech => (
                               <span key={tech} className="text-[10px] bg-neutral-900 border border-neutral-700 px-2 py-0.5 text-neutral-400 font-mono">
@@ -41,48 +44,40 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, techStack }) => {
                           ))}
                       </div>
                   </div>
-                  <button onClick={onClose} className="text-neutral-500 hover:text-white transition-colors">
+                  <button onClick={onClose} aria-label="Close" className="text-neutral-500 hover:text-white transition-colors">
                       <X size={24} />
                   </button>
               </div>
 
               {/* Content */}
-              <div className="p-8 grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-6">
-                      <Section title="Architecture" icon={Layers}>
-                          <p className="text-neutral-400 text-sm leading-relaxed">
-                              The system utilizes a hybrid approach, combining symbolic reasoning graphs with dense vector embeddings. This allows for both semantic search capabilities and logical deduction paths, minimizing hallucination rates in high-stakes environments.
-                          </p>
-                      </Section>
-                      
-                      <Section title="Data Pipeline" icon={Database}>
-                          <p className="text-neutral-400 text-sm leading-relaxed">
-                              Ingestion involves cleaning unstructured text, entity extraction (NER), and relationship mapping. Data is stored in a Neo4j graph database, indexed by a vector store (Milvus) for rapid retrieval.
-                          </p>
+              <div className="p-8 grid grid-cols-1 md:grid-cols-5 gap-8">
+                  <div className="md:col-span-3 space-y-4">
+                      <p className="text-neutral-400 italic">{project?.philosophy}</p>
+                      <Section title="What it does" icon={Layers}>
+                          <p className="text-neutral-300 text-sm leading-relaxed">{project?.description}</p>
                       </Section>
                   </div>
-
-                  <div className="space-y-6">
-                      <Section title="Metrics & Performance" icon={Activity}>
-                          <div className="space-y-4">
-                              <Metric label="Latency (P99)" value="124ms" bar={80} />
-                              <Metric label="Recall @ 10" value="94.2%" bar={94} />
-                              <Metric label="Reasoning Depth" value="4 Hops" bar={60} />
-                          </div>
-                      </Section>
-
-                      <div className="p-4 border border-red-900/30 bg-red-900/5 rounded">
-                          <h4 className="text-red-400 text-xs font-bold uppercase mb-2">Known Failure Cases</h4>
-                          <ul className="list-disc list-inside text-xs text-red-200/70 space-y-1">
-                              <li>Ambiguous negation in complex queries.</li>
-                              <li>Latency spikes during massive graph traversals.</li>
-                          </ul>
+                  <div className="md:col-span-2 space-y-6">
+                      {project && project.capabilities.length > 0 && (
+                          <Section title="Capabilities" icon={Activity}>
+                              <ul className="list-disc list-inside text-sm text-neutral-300 space-y-1">
+                                  {project.capabilities.map((c) => <li key={c}>{c}</li>)}
+                              </ul>
+                          </Section>
+                      )}
+                      <div className="flex flex-col gap-2">
+                          {project?.repoUrl && (
+                              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white border border-neutral-700 px-3 py-2 hover:border-neutral-400 transition-colors">
+                                  <Github size={14} /> Source code
+                              </a>
+                          )}
+                          {project?.paperUrl && (
+                              <a href={project.paperUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-white border border-neutral-700 px-3 py-2 hover:border-neutral-400 transition-colors">
+                                  <FileText size={14} /> Paper
+                              </a>
+                          )}
                       </div>
                   </div>
-              </div>
-              
-              <div className="p-6 border-t border-neutral-800 bg-neutral-900/30 text-center">
-                   <p className="text-neutral-500 font-serif italic text-sm">"The goal is not just accuracy, but explainable correctness."</p>
               </div>
 
           </motion.div>
@@ -99,18 +94,6 @@ const Section = ({ title, icon: Icon, children }: any) => (
             <h4 className="font-bold text-sm uppercase tracking-wide">{title}</h4>
         </div>
         {children}
-    </div>
-);
-
-const Metric = ({ label, value, bar }: any) => (
-    <div>
-        <div className="flex justify-between text-xs text-neutral-400 mb-1">
-            <span>{label}</span>
-            <span className="text-white font-mono">{value}</span>
-        </div>
-        <div className="h-1 bg-neutral-800 w-full overflow-hidden">
-            <div className="h-full bg-neutral-500" style={{ width: `${bar}%` }} />
-        </div>
     </div>
 );
 

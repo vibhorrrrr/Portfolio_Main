@@ -46,11 +46,7 @@ const F1Strategy: React.FC = () => {
             </div>
             <div className="text-right">
                 <div className="flex items-center gap-2 justify-end">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                    </span>
-                    <span className="text-[10px] text-red-500 font-bold uppercase tracking-widest">Live Telemetry</span>
+                    <span className="text-[10px] text-slate-500 dark:text-neutral-400 font-bold uppercase tracking-widest">Simulated race</span>
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-neutral-600 mt-1">Lap 24/52 • Pos 3</div>
             </div>
@@ -201,7 +197,7 @@ const F1Strategy: React.FC = () => {
             
             <div className="flex items-center gap-2 text-[10px] text-slate-400 dark:text-neutral-500">
                 <Wind size={12} />
-                <span>Model Confidence: 98.4%</span>
+                <span>Illustrative values from a simulated race, not live data.</span>
             </div>
        </div>
 

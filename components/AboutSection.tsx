@@ -144,10 +144,10 @@ const AboutSection: React.FC = () => {
                         // Mission Protocol
                     </h4>
                     <p className="text-2xl md:text-4xl font-light leading-tight text-slate-800 dark:text-off-white font-sans">
-                        <span className="text-slate-300 dark:text-neutral-600">I do not just analyze data;</span> I architect simulations that reason. <span className="text-slate-300 dark:text-neutral-600">My work bridges the gap between static datasets and</span> dynamic real-world entropy.
+                        I build tools that show what actually caused what, <span className="text-slate-300 dark:text-neutral-600">and AI systems that check before they act.</span>
                     </p>
                     <p className="mt-8 text-lg text-slate-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
-                        By engineering high-fidelity predictive models and stochastic simulations, I enable systems to reason through uncertainty. From logistical chaos to social dynamics, I build digital twins that optimize for survival and signal in a noisy world.
+                        That means causal experiments that estimate what would have happened otherwise, simulations that separate a decision&apos;s direct effect from its feedback loops, and open-source guardrails such as twokey, which makes an AI agent wait for a person before it moves money.
                     </p>
                 </div>
 

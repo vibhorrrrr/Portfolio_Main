@@ -1,6 +1,11 @@
 
 import React from 'react';
-import { PROJECTS, SOCIAL_LINKS } from '../constants';
+import { PROJECTS, SOCIAL_LINKS, FEATURED_IDS } from '../constants';
+
+const ITEMS = [
+  ...FEATURED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter(Boolean).map((p) => ({ id: p!.id, title: p!.title, philosophy: p!.philosophy })),
+  { id: 'archive', title: 'Archive', philosophy: 'Every other project, older work and experiments.' },
+];
 import { motion } from 'framer-motion';
 import { Linkedin, Github, Gamepad2, Mail } from 'lucide-react';
 
@@ -19,7 +24,7 @@ const Sidebar: React.FC<SidebarProps> = ({ activeId, onNavigate, onOpenGame }) =
             Vibhor Joshi [ARCHITECT]
             </div>
             <div className="space-y-6">
-                {PROJECTS.map((project) => (
+                {ITEMS.map((project) => (
                 <div 
                     key={project.id}
                     className="group relative cursor-pointer"

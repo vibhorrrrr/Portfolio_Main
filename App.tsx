@@ -1,14 +1,15 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { PROJECTS, RESEARCH } from './constants';
+import { PROJECTS, RESEARCH, FEATURED_IDS } from './constants';
+
+const FEATURED = FEATURED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter((p): p is SystemProject => Boolean(p));
+const ARCHIVE = PROJECTS.filter((p) => !FEATURED_IDS.includes(p.id));
 import { SystemProject } from './types';
-import BootSequence from './components/BootSequence';
 import Hero from './components/Hero';
 import Sidebar from './components/Sidebar';
 import ProjectSection from './components/ProjectSection';
 import GlobalNeuralBackground from './components/GlobalNeuralBackground';
-import SystemTelemetry from './components/SystemTelemetry';
 import ThemeToggle from './components/ThemeToggle';
 import CustomCursor from './components/CustomCursor';
 import Modal from './components/Modal';
@@ -38,8 +39,8 @@ import ShiftVisual from './components/InteractiveModules/ShiftVisual';
 import TwokeyVisual from './components/InteractiveModules/TwokeyVisual';
 
 const App: React.FC = () => {
-  const [booted, setBooted] = useState(false);
-  const [isSystemLocked, setIsSystemLocked] = useState(true);
+  const booted = true; // the boot screen was removed: content shows immediately
+  const [isSystemLocked, setIsSystemLocked] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [time, setTime] = useState(new Date());
@@ -174,9 +175,6 @@ const App: React.FC = () => {
 
   return (
     <>
-      <AnimatePresence>
-        {!booted && <BootSequence onComplete={() => setBooted(true)} />}
-      </AnimatePresence>
 
       {booted && (
         <main className="bg-slate-50 dark:bg-black min-h-screen text-slate-900 dark:text-off-white selection:bg-blue-300 dark:selection:bg-neural dark:selection:text-black relative transition-colors duration-500">
@@ -185,7 +183,6 @@ const App: React.FC = () => {
           <CustomCursor />
           {!isSystemLocked && <ScrollProgress />}
           <GlobalNeuralBackground theme={theme} />
-          <SystemTelemetry />
           <ThemeToggle isDark={theme === 'dark'} toggle={toggleTheme} />
           
           {!isSystemLocked && <Sidebar activeId={activeSection} onNavigate={handleNavigate} onOpenGame={() => setShowGame(true)} />}
@@ -194,7 +191,7 @@ const App: React.FC = () => {
             <Hero onEnter={() => setIsSystemLocked(false)} />
             
             <div className="flex flex-col">
-              {PROJECTS.map((project) => (
+              {FEATURED.map((project) => (
                 <React.Fragment key={project.id}>
                     <ProjectSection 
                         project={project} 
@@ -219,6 +216,24 @@ const App: React.FC = () => {
                 </React.Fragment>
               ))}
             </div>
+
+            {/* Archive: every other project, compact; each opens its deep dive */}
+            <section id="archive" className="py-24 px-8 border-t border-slate-200 dark:border-neutral-800">
+                <div className="max-w-5xl mx-auto">
+                    <h2 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Archive</h2>
+                    <p className="mb-10 text-slate-600 dark:text-neutral-400">More projects, newest experiments and older work. Open one for the details and source.</p>
+                    <div className="grid gap-px bg-slate-200 dark:bg-neutral-800 sm:grid-cols-2 border border-slate-200 dark:border-neutral-800">
+                        {ARCHIVE.map((project) => (
+                            <button key={project.id} id={project.id} type="button" onClick={() => setModalProject(project)}
+                                className="text-left p-6 bg-slate-50 dark:bg-black hover:bg-white dark:hover:bg-neutral-950 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">
+                                <span className="block font-semibold text-slate-900 dark:text-white">{project.title}</span>
+                                <span className="block mt-1 text-sm text-slate-600 dark:text-neutral-400 line-clamp-2">{project.philosophy}</span>
+                                <span className="block mt-3 text-xs text-slate-500 dark:text-neutral-500">{project.techStack.slice(0, 3).join(' · ')}</span>
+                            </button>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             {/* Experience Section */}
             <ExperienceSection />
@@ -271,12 +286,7 @@ const App: React.FC = () => {
           </div>
           
           {/* Modals */}
-          <Modal 
-            isOpen={!!modalProject} 
-            onClose={() => setModalProject(null)} 
-            title={modalProject?.title || ''}
-            techStack={modalProject?.techStack || []}
-          />
+          <Modal onClose={() => setModalProject(null)} project={modalProject} />
           
           <AnimatePresence>
             {showGame && <RetroGame onClose={() => setShowGame(false)} />}

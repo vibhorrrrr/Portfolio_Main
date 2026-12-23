@@ -46,7 +46,7 @@ const SecondOrderVisual: React.FC = () => {
     const data = generateData(burn, revenue);
     const finalMonth = data[12];
     
-    const formatCurrency = (val: number) => `$${val.toLocaleString()}`;
+    const formatCurrency = (val: number) => `$${Math.round(val).toLocaleString('en-US')}`;
 
     // Colors adjusted for light/dark
     const colors = {

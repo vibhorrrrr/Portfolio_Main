@@ -242,11 +242,6 @@ const VajraLogic: React.FC = () => {
                                     </ul>
                                 </div>
                             </div>
-                            <div className="flex justify-end">
-                                <div className="text-[9px] text-slate-500 dark:text-neutral-500 uppercase tracking-widest flex items-center gap-2">
-                                    <CheckCircle2 size={10} className="text-green-600 dark:text-green-500" /> Confidence Score: 98.4%
-                                </div>
-                            </div>
                         </motion.div>
                     )}
                 </AnimatePresence>

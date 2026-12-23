@@ -2,13 +2,13 @@
 import { SystemProject, ResearchPaper } from './types';
 
 export const HERO_TEXT = {
-  headline: "I architect simulations that reason under uncertainty.",
+  headline: "I build tools that show what actually caused what.",
   subtext: "M.Sc. Data Science @ Philipps-Universität Marburg · Causal ML · Simulation"
 };
 
 export const ABOUT_TEXT = {
   title: "Engineering Reality",
-  content: "I do not just analyze data; I simulate futures. My work bridges the gap between static datasets and dynamic real-world complexity. By engineering high-fidelity predictive models and stochastic simulations, I enable systems to reason through uncertainty. From logistical entropy to social dynamics, I build digital twins that optimize for survival and signal in a noisy world."
+  content: "I study data science in Marburg and build tools that are honest about cause and effect: simulations that split a decision into its first-, second- and third-order effects, causal experiments, and guardrails that stop an AI agent from acting on a guess."
 };
 
 export const SOCIAL_LINKS = {
@@ -16,6 +16,9 @@ export const SOCIAL_LINKS = {
   github: "https://github.com/vibhorrrrr",
   email: "mailto:jvibhor74@gmail.com"
 };
+
+// The three projects shown in full on the home page; the rest go to the archive.
+export const FEATURED_IDS = ["twokey", "shift", "vajra"];
 
 export const PROJECTS: SystemProject[] = [
   {
