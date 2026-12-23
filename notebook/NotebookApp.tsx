@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LINKS, RESEARCH_LIST, type Featured } from './content';
+import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LINKS, RESEARCH_LIST, type Featured, type Tag } from './content';
+import { Filmstrip, GateDemo, GitHubFeed, LiveStrip, Stats, TagSentence } from './Extras';
 import { CareerGraph, ChatSketch, DagSketch, Dock, Sticker } from './Visuals';
 import './notebook.css';
 
 type Time = '30' | '5' | 'all';
+
+const SHOTS = [
+  ...FEATURED.filter((w) => w.img).map((w) => ({ src: w.img!, name: w.name, href: `#${w.id}` })),
+  ...ARCHIVE.filter((a) => a.img).map((a) => ({ src: a.img!, name: a.name.split(':')[0].split('(')[0].trim(), href: a.url ?? '#archive' })),
+];
 
 const readTime = (): Time => {
   try { const t = localStorage.getItem('readingTime'); if (t === '30' || t === '5' || t === 'all') return t; } catch { /* storage unavailable */ }
@@ -55,6 +61,7 @@ const Entry: React.FC<{ w: Featured }> = ({ w }) => {
       </div>
       <div className="panel" style={{ background: w.tint }}>
         <span className="tab">{w.name}</span>
+        {w.id === 'twokey' && <GateDemo />}
         {w.chart ? <SketchChart /> : w.img ? (
           <figure className="shot"><img src={w.img} alt={w.alt} loading="lazy" /><figcaption className="note">{w.note}</figcaption></figure>
         ) : <ChatSketch />}
@@ -65,6 +72,7 @@ const Entry: React.FC<{ w: Featured }> = ({ w }) => {
 
 export default function NotebookApp() {
   const [split, setSplit] = useState(false);
+  const [tag, setTag] = useState<Tag | null>(null);
   const [time, setTimeState] = useState<Time>(readTime);
   const [cvOpen, setCvOpen] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -79,6 +87,14 @@ export default function NotebookApp() {
     document.body.style.overflow = cvOpen ? 'hidden' : '';
     if (cvOpen) sheet.current?.focus();
   }, [cvOpen]);
+
+  const pickTag = (t: Tag | null) => {
+    setTag(t);
+    if (t && time !== 'all') setTime('all');
+    if (t) requestAnimationFrame(() => document.getElementById('entries')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  };
+  const shownFeatured = tag ? FEATURED.filter((w) => w.tags.includes(tag)) : FEATURED;
+  const shownArchive = tag ? ARCHIVE.filter((a) => a.tags.includes(tag)) : ARCHIVE;
 
   const closeCv = () => {
     const done = () => { setCvOpen(false); setClosing(false); opener.current?.focus(); };
@@ -145,9 +161,17 @@ export default function NotebookApp() {
           </div>
         </section>
 
+        <section className="index" aria-label="Overview">
+          <TagSentence active={tag} onPick={pickTag} />
+          <Stats items={[['16', 'projects, from causal labs to a game'], ['2', 'packages on PyPI'], ['3', 'research papers'], ['4', 'live demos you can open']]} />
+          <LiveStrip />
+          <Filmstrip shots={SHOTS} />
+        </section>
+
         <section id="entries" className="entries">
-          <h2 className="section-title">Selected work</h2>
-          {FEATURED.map((w) => <Entry key={w.id} w={w} />)}
+          <h2 className="section-title">Selected work{tag && <span className="filtering"> · #{tag}</span>}</h2>
+          {shownFeatured.map((w) => <Entry key={w.id} w={w} />)}
+          {shownFeatured.length === 0 && <p className="note">nothing featured under #{tag}; see more projects below ↓</p>}
         </section>
 
         <section className="experience" data-min="5" id="experience">
@@ -169,7 +193,7 @@ export default function NotebookApp() {
         <section className="archive" data-min="all" id="archive">
           <h2>More projects</h2>
           <ul className="cards">
-            {ARCHIVE.map((a) => {
+            {shownArchive.map((a) => {
               const body = (
                 <>
                   <span className="thumb">{a.img ? <img src={a.img} alt="" loading="lazy" /> : <span className="initial" aria-hidden="true">{a.name.slice(0, 1)}</span>}</span>
@@ -183,6 +207,8 @@ export default function NotebookApp() {
           </ul>
           <p className="fineprint">Pictures are from each project's own demo; where the demo is a simulation, so are its numbers.</p>
         </section>
+
+        <GitHubFeed user="vibhorrrrr" />
 
         <section className="research" data-min="all" id="research">
           <h2>Research</h2>
