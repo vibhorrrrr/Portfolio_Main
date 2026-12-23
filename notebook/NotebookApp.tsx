@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LINKS, RESEARCH_LIST, type Featured, type Tag } from './content';
-import { Filmstrip, GateDemo, GitHubFeed, LiveStrip, Stats, TagSentence } from './Extras';
+import { ARCHIVE, EDUCATION, EXPERIENCE, FEATURED, LINKS, LIVE_SITES, RESEARCH_LIST, type Featured, type Tag } from './content';
+import { Filmstrip, GateDemo, GitHubFeed, LiveSites, LiveStrip, Stats, TAG_COLOR, TagSentence } from './Extras';
 import { CareerGraph, ChatSketch, DagSketch, Dock, Sticker } from './Visuals';
 import './notebook.css';
 
@@ -120,7 +120,7 @@ export default function NotebookApp() {
         <section className="hero">
           <div className="timeline factual">
             <p className="tl-label">Observed</p>
-            <h1>I build tools that show what actually caused what, and AI that checks before it acts.</h1>
+            <h1>I build tools that show <mark className="hl hl-sun">what actually caused what</mark>, and AI that <mark className="hl hl-mint">checks before it acts</mark>.</h1>
             <p className="sub">AI engineer and M.Sc. Data Science student in Marburg. Causal inference, simulation, and guardrails for AI agents, shipped as open source.</p>
             <ul className="mini" aria-label="Selected work">
               <li>twokey <span>blocked 13 of 13 attacks</span></li>
@@ -134,6 +134,8 @@ export default function NotebookApp() {
             <p className="note dock-note">my apps, more or less ↓</p>
             <Dock items={FEATURED} />
             <Sticker text="open to work in Germany" />
+            <a href="#live" className="sticky sticky-pink">6 of my sites are live: open them →</a>
+            <a href="https://pypi.org/project/twokey-agents/" className="sticky sticky-blue" target="_blank" rel="noreferrer">2 packages on PyPI this month</a>
           </div>
           <div className="effect" aria-live="polite" hidden={!split}>
             <p className="tl-label">Estimated effect</p>
@@ -161,11 +163,17 @@ export default function NotebookApp() {
           </div>
         </section>
 
-        <section className="index" aria-label="Overview">
+        <section className="index band band-sun" aria-label="Overview">
           <TagSentence active={tag} onPick={pickTag} />
-          <Stats items={[['16', 'projects, from causal labs to a game'], ['2', 'packages on PyPI'], ['3', 'research papers'], ['4', 'live demos you can open']]} />
+          <Stats items={[['16', 'projects, from causal labs to a game'], ['6', 'live sites you can open'], ['2', 'packages on PyPI'], ['3', 'research papers']]} />
           <LiveStrip />
           <Filmstrip shots={SHOTS} />
+        </section>
+
+        <section id="live" className="live-sec band band-ink">
+          <h2>Live right now</h2>
+          <p className="sec-sub">Six sites you can open and use today. Click one.</p>
+          <LiveSites sites={LIVE_SITES} />
         </section>
 
         <section id="entries" className="entries">
@@ -174,7 +182,7 @@ export default function NotebookApp() {
           {shownFeatured.length === 0 && <p className="note">nothing featured under #{tag}; see more projects below ↓</p>}
         </section>
 
-        <section className="experience" data-min="5" id="experience">
+        <section className="experience band band-mint" data-min="5" id="experience">
           <h2>Experience</h2>
           <CareerGraph />
           <ol>
@@ -190,19 +198,26 @@ export default function NotebookApp() {
           </ol>
         </section>
 
-        <section className="archive" data-min="all" id="archive">
+        <section className="archive band band-sky" data-min="all" id="archive">
           <h2>More projects</h2>
           <ul className="cards">
             {shownArchive.map((a) => {
               const body = (
                 <>
-                  <span className="thumb">{a.img ? <img src={a.img} alt="" loading="lazy" /> : <span className="initial" aria-hidden="true">{a.name.slice(0, 1)}</span>}</span>
+                  <span className="thumb">{a.img ? <img src={a.img} alt="" loading="lazy" /> : <span className="initial" aria-hidden="true">{a.name.slice(0, 1)}</span>}
+                    {a.live && <span className="live-badge">● live</span>}</span>
                   <strong>{a.name}</strong>
                   <span>{a.line}</span>
+                  <span className="tags">{a.tags.map((t) => <i key={t} style={{ background: TAG_COLOR[t] }}>#{t}</i>)}</span>
                   <small>{a.stack.join(' · ')}</small>
+                  <span className="card-links">
+                    {a.live && <a href={a.live} target="_blank" rel="noreferrer">Live site ↗</a>}
+                    {a.url && <a href={a.url} target="_blank" rel="noreferrer">Code</a>}
+                  </span>
                 </>
               );
-              return <li key={a.name}>{a.url ? <a className="card" href={a.url} target="_blank" rel="noreferrer">{body}</a> : <div className="card">{body}</div>}</li>;
+              const c = a.tags[0] ? TAG_COLOR[a.tags[0]] : '#999';
+              return <li key={a.name}><div className="card" style={{ ['--c' as string]: c }}>{body}</div></li>;
             })}
           </ul>
           <p className="fineprint">Pictures are from each project's own demo; where the demo is a simulation, so are its numbers.</p>

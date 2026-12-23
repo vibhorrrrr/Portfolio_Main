@@ -31,7 +31,7 @@ export const FEATURED: Featured[] = [
   { id: 'second-order', tags: ['causal-inference', 'simulation'], tint: '#dcebdc', name: 'SecondOrder', kind: 'Feedback-loop simulator',
     line: 'A stock-and-flow model of a SaaS company with five switchable feedback loops. Switching the loops off one by one splits any decision into first-, second- and third-order effects that add up exactly to the net.',
     proof: 'Doubling a seed company\'s ad spend adds $480k on paper, loses $912k to feedback, and cuts 18-month survival from 62% to 9%.',
-    chart: true, stack: ['TypeScript', 'React', 'Vitest'], links: [['GitHub', 'https://github.com/vibhorrrrr/SecondOrder']] },
+    chart: true, stack: ['TypeScript', 'React', 'Vitest'], links: [['Live demo', 'https://second-order-45sf.onrender.com'], ['GitHub', 'https://github.com/vibhorrrrr/SecondOrder']] },
   { id: 'fintel', tags: ['quant', 'simulation'], tint: '#dbe6f3', name: 'Fintel', kind: 'Quant research for the NIFTY 50',
     line: 'Every NIFTY 50 stock, refreshed daily from NSE data: five-factor scores, a three-model fair-value ensemble with a reverse DCF, block-bootstrap risk ranges and a walk-forward backtest that checks whether the price factors actually worked.',
     proof: 'Every number traces back to real market data; the backtest is published next to the scores.',
@@ -61,12 +61,16 @@ const ARCHIVE_IMAGES: Record<string, string | undefined> = {
   omnitrix: '/notebook/archive/omnitrix.webp', contractiq: '/notebook/archive/contractiq.webp',
 };
 
-export const ARCHIVE: { name: string; line: string; stack: string[]; url?: string; img?: string; tags: Tag[] }[] = [
+const ARCHIVE_LIVE: Record<string, string> = {
+  'f1-strategy': 'https://f1-intelligence-suite.onrender.com', omnitrix: 'https://omnitrix-chronicles.vercel.app',
+};
+
+export const ARCHIVE: { name: string; line: string; stack: string[]; url?: string; live?: string; img?: string; tags: Tag[] }[] = [
   ...PROJECTS.filter((p) => !FEATURED_IDS.has(p.id)).map((p) => ({
     name: p.title, line: firstSentence(p.description), stack: p.techStack.slice(0, 4), url: p.repoUrl,
-    img: ARCHIVE_IMAGES[p.id], tags: ARCHIVE_TAGS[p.id] ?? [],
+    img: ARCHIVE_IMAGES[p.id], tags: ARCHIVE_TAGS[p.id] ?? [], live: ARCHIVE_LIVE[p.id],
   })),
-  { name: 'ContractIQ', line: 'Contract risk review in the browser: maps every clause and flags one-sided terms with verbatim evidence.', stack: ['TypeScript', 'Next.js'], url: 'https://contractiq-vibhor.vercel.app', img: ARCHIVE_IMAGES.contractiq, tags: ARCHIVE_TAGS.contractiq },
+  { name: 'ContractIQ', line: 'Contract risk review in the browser: maps every clause and flags one-sided terms with verbatim evidence.', stack: ['TypeScript', 'Next.js'], url: 'https://github.com/vibhorrrrr/ContractIQ', live: 'https://contractiq-vibhor.vercel.app', img: ARCHIVE_IMAGES.contractiq, tags: ARCHIVE_TAGS.contractiq },
 ];
 
 export const RESEARCH_LIST = RESEARCH;
@@ -92,14 +96,21 @@ export const LINKS = {
   email: 'jvibhor74@gmail.com', github: 'https://github.com/vibhorrrrr', linkedin: 'https://www.linkedin.com/in/vibhorjoshi',
 };
 
-// Things that are running right now; versions of the packages are read live from PyPI.
+// Every site that is live right now (all checked to respond), with a screenshot of its front page.
+export const LIVE_SITES: { name: string; url: string; img: string; line: string; colors: [string, string] }[] = [
+  { name: 'SecondOrder', url: 'https://second-order-45sf.onrender.com', img: '/notebook/live/second-order.webp', line: 'See what a decision does after it ripples.', colors: ['#ffb38a', '#ff6f61'] },
+  { name: 'F1 Intelligence Suite', url: 'https://f1-intelligence-suite.onrender.com', img: '/notebook/live/f1.webp', line: 'Pit calls, worked out before the lights go out.', colors: ['#ff8a8a', '#c2185b'] },
+  { name: 'SHIFT', url: 'https://shift-ml.vercel.app', img: '/notebook/live/shift.webp', line: 'Find where your model breaks.', colors: ['#ffd36e', '#f08a24'] },
+  { name: 'Fintel', url: 'https://fintel-vibhor.vercel.app', img: '/notebook/live/fintel.webp', line: 'Quant research for every NIFTY 50 stock.', colors: ['#8ec5ff', '#3b6fd8'] },
+  { name: 'ContractIQ', url: 'https://contractiq-vibhor.vercel.app', img: '/notebook/live/contractiq.webp', line: 'Find the clauses that quietly cost you.', colors: ['#a7e8c3', '#239a6b'] },
+  { name: 'Omnitrix Chronicles', url: 'https://omnitrix-chronicles.vercel.app', img: '/notebook/live/omnitrix.webp', line: 'Roll the dice. Become the alien.', colors: ['#b8f36b', '#2d9c3c'] },
+];
+
+// Packages on PyPI; versions are read live.
 export const LIVE: { name: string; url: string; pypi?: string }[] = [
   { name: 'twokey-agents', url: 'https://pypi.org/project/twokey-agents/', pypi: 'twokey-agents' },
   { name: 'specdrift-cli', url: 'https://pypi.org/project/specdrift-cli/', pypi: 'specdrift-cli' },
-  { name: 'SHIFT demo', url: 'https://shift-ml.vercel.app' },
-  { name: 'Fintel', url: 'https://fintel-vibhor.vercel.app' },
-  { name: 'ContractIQ', url: 'https://contractiq-vibhor.vercel.app' },
-  { name: 'Omnitrix Chronicles', url: 'https://omnitrix-chronicles.vercel.app' },
+  ...LIVE_SITES.map((l) => ({ name: l.name, url: l.url })),
 ];
 
 // The same proposals through two executors; outcomes match twokey's benchmark and offline demo.

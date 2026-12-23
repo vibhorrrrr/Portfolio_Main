@@ -10,7 +10,7 @@ const LABEL: Record<Tag, string> = {
 /** One sentence with clickable tags that filter the projects below (idea from Art. Lebedev's studio site). */
 export function TagSentence({ active, onPick }: { active: Tag | null; onPick: (t: Tag | null) => void }) {
   const chip = (t: Tag) => (
-    <button key={t} type="button" className="chip" aria-pressed={active === t} onClick={() => onPick(active === t ? null : t)}>#{LABEL[t]}</button>
+    <button key={t} type="button" className="chip" style={{ ['--c' as string]: TAG_COLOR[t] }} aria-pressed={active === t} onClick={() => onPick(active === t ? null : t)}>#{LABEL[t]}</button>
   );
   const [ci, ag, mt, sim, dt, llm, q, g] = TAGS;
   return (
@@ -25,15 +25,16 @@ export function TagSentence({ active, onPick }: { active: Tag | null; onPick: (t
 /** Real counts, each circled by a hand-drawn ring that draws itself. */
 export function Stats({ items }: { items: [string, string][] }) {
   const [ref, seen] = useInView<HTMLDivElement>();
-  const colors = ['#2e6b47', '#2b4c9a', '#b3402c', '#9a6a12'];
+  const colors = ['#2e8b57', '#3b6fd8', '#e0533d', '#f0a020'];
   return (
     <div ref={ref} className={`stats${seen ? ' drawn' : ''}`}>
       {items.map(([n, label], i) => (
         <div key={label} className="stat">
           <span className="num">
             {n}
+            <span className="blob" style={{ background: colors[i % colors.length] }} aria-hidden="true" />
             <svg viewBox="0 0 160 110" aria-hidden="true">
-              <path pathLength={1} style={{ stroke: colors[i % 4], transitionDelay: `${0.15 * i}s` }}
+              <path pathLength={1} style={{ stroke: colors[i % colors.length], transitionDelay: `${0.15 * i}s` }}
                 d="M30 58 C 26 22, 120 8, 140 40 C 158 70, 110 100, 66 96 C 26 92, 12 66, 34 44 C 46 32, 70 26, 86 27" />
             </svg>
           </span>
@@ -149,5 +150,28 @@ export function GitHubFeed({ user }: { user: string }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+export const TAG_COLOR: Record<Tag, string> = {
+  'causal-inference': '#2e8b57', 'ai-agents': '#c2410c', 'ml-testing': '#d97706', simulation: '#0e7490',
+  'developer-tools': '#4338ca', llms: '#be185d', quant: '#1d4ed8', games: '#65a30d',
+};
+
+/** Every live site as a colourful browser window with a real screenshot. */
+export function LiveSites({ sites }: { sites: { name: string; url: string; img: string; line: string; colors: [string, string] }[] }) {
+  return (
+    <div className="sites">
+      {sites.map((s, i) => (
+        <a key={s.url} href={s.url} target="_blank" rel="noreferrer" className="site"
+          style={{ background: `linear-gradient(145deg, ${s.colors[0]}, ${s.colors[1]})`, ['--tilt' as string]: `${(i % 2 ? 1 : -1) * 0.8}deg` }}>
+          <span className="browser">
+            <span className="chrome"><i /><i /><i /><span className="url">{s.url.replace('https://', '')}</span></span>
+            <img src={s.img} alt={`${s.name} front page`} loading="lazy" />
+          </span>
+          <span className="site-text"><strong>{s.name}</strong><span>{s.line}</span><em>Open ↗</em></span>
+        </a>
+      ))}
+    </div>
   );
 }
