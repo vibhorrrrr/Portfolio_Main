@@ -75,7 +75,7 @@ const Hero: React.FC<HeroProps> = ({ onEnter }) => {
         </motion.div>
 
         <motion.div 
-            className="flex flex-col md:flex-row items-center justify-center gap-6 text-slate-600 dark:text-neutral-400 text-sm font-mono"
+            className="mx-auto w-fit mat-thin rounded-full px-5 py-2 flex flex-col md:flex-row items-center justify-center gap-3 md:gap-5 text-slate-700 dark:text-neutral-300 text-sm"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.25 }}
@@ -104,37 +104,18 @@ const Hero: React.FC<HeroProps> = ({ onEnter }) => {
         >
             <div className="flex gap-8 items-center">
                 {/* Interactive Enter Systems Button */}
-                <button 
+                <button
                     onClick={handleSystemEntry}
                     disabled={isNavigating}
-                    className={`
-                        relative px-8 py-3 text-sm font-mono border transition-all duration-300 group overflow-hidden
-                        ${isNavigating 
-                            ? 'border-green-500 text-green-500 bg-green-500/10' 
-                            : 'border-slate-300 dark:border-neutral-700 text-slate-500 dark:text-neutral-500 hover:border-blue-600 dark:hover:border-neural hover:text-blue-600 dark:hover:text-neural'
-                        }
-                    `}
+                    className="group mat-thin press rounded-full px-7 py-3 text-sm font-semibold tracking-tight text-slate-900 dark:text-white inline-flex items-center gap-2"
                 >
-                    <div className="relative z-10 flex items-center gap-2">
-                        {isNavigating ? (
-                            <>
-                                <span>See my work</span>
-                            </>
-                        ) : (
-                            <>
-                                <span>See my work</span>
-                                <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                            </>
-                        )}
-                    </div>
-                    
-                    {/* Background Fill Animation */}
-                    <div className={`absolute inset-0 bg-blue-600/5 dark:bg-neural/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out ${isNavigating ? 'hidden' : 'block'}`} />
+                    <span>See my work</span>
+                    <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
                 </button>
 
                 {/* Secondary Link */}
                 <button 
-                    className="text-sm font-mono text-slate-500 dark:text-neutral-500 hover:text-black dark:hover:text-white transition-colors duration-500 relative group"
+                    className="press rounded-full px-5 py-3 text-sm font-medium text-slate-600 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-colors duration-300"
                     onClick={() => {
                         onEnter(); // Also unlock if user clicks this
                         setTimeout(() => {
@@ -144,8 +125,7 @@ const Hero: React.FC<HeroProps> = ({ onEnter }) => {
                     }}
                 >
                     Archive
-                    <span className="absolute -bottom-2 left-0 w-0 h-[1px] bg-blue-600 dark:bg-neural group-hover:w-full transition-all duration-500 ease-out" />
-                </button>
+                                    </button>
             </div>
         </motion.div>
       </div>

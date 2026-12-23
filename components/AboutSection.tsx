@@ -144,7 +144,7 @@ const AboutSection: React.FC = () => {
                         // Mission Protocol
                     </h4>
                     <p className="text-2xl md:text-4xl font-light leading-tight text-slate-800 dark:text-off-white font-sans">
-                        I build tools that show what actually caused what, <span className="text-slate-300 dark:text-neutral-600">and AI systems that check before they act.</span>
+                        I build tools that show what actually caused what, <span className="text-slate-300 dark:text-neutral-600">and AI that checks before it acts.</span>
                     </p>
                     <p className="mt-8 text-lg text-slate-600 dark:text-neutral-400 leading-relaxed max-w-2xl">
                         That means causal experiments that estimate what would have happened otherwise, simulations that separate a decision&apos;s direct effect from its feedback loops, and open-source guardrails such as twokey, which makes an AI agent wait for a person before it moves money.

@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X, Layers, Activity, Github, FileText } from 'lucide-react';
 import type { SystemProject } from '../types';
 
@@ -11,6 +11,9 @@ interface ModalProps {
 // Shows only what each project actually is: its own description, capabilities, stack and links.
 const Modal: React.FC<ModalProps> = ({ onClose, project }) => {
   const isOpen = Boolean(project);
+  const reduce = useReducedMotion();
+  const hidden = reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16, filter: 'blur(10px)' };
+  const spring = reduce ? { duration: 0.2 } : { type: 'spring' as const, bounce: 0, duration: 0.42 };
   const title = project?.title ?? '';
   const techStack = project?.techStack ?? [];
   return (
@@ -18,7 +21,7 @@ const Modal: React.FC<ModalProps> = ({ onClose, project }) => {
       {isOpen && (
         <motion.div 
           key="modal-backdrop"
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/45 backdrop-blur-[2px]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -26,14 +29,15 @@ const Modal: React.FC<ModalProps> = ({ onClose, project }) => {
         >
           <motion.div 
             key="modal-content"
-            className="w-full max-w-4xl bg-neutral-950 border border-neutral-800 max-h-[90vh] overflow-y-auto scrollbar-hide relative"
-            initial={{ scale: 0.95, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.95, opacity: 0, y: 20 }}
+            className="w-full max-w-4xl mat-dark rounded-[28px] max-h-[90vh] overflow-y-auto scrollbar-hide relative"
+            initial={hidden}
+            animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+            exit={hidden}
+            transition={spring}
             onClick={(e) => e.stopPropagation()}
           >
               {/* Header */}
-              <div className="sticky top-0 bg-neutral-950/90 backdrop-blur border-b border-neutral-800 p-6 flex justify-between items-center z-10">
+              <div className="sticky top-0 p-6 flex justify-between items-center z-10 border-b border-white/10 bg-[rgba(18,19,24,0.55)] backdrop-blur-xl">
                   <div>
                       <h3 className="text-xl font-bold text-white">{title}</h3>
                       <div className="flex gap-2 mt-2">
@@ -44,7 +48,7 @@ const Modal: React.FC<ModalProps> = ({ onClose, project }) => {
                           ))}
                       </div>
                   </div>
-                  <button onClick={onClose} aria-label="Close" className="text-neutral-500 hover:text-white transition-colors">
+                  <button onClick={onClose} aria-label="Close" className="press rounded-full p-2 text-neutral-300 hover:text-white bg-white/5 hover:bg-white/10 transition-colors">
                       <X size={24} />
                   </button>
               </div>

@@ -2,7 +2,7 @@
 import { SystemProject, ResearchPaper } from './types';
 
 export const HERO_TEXT = {
-  headline: "I build tools that show what actually caused what.",
+  headline: "I build tools that show what actually caused what, and AI that checks before it acts.",
   subtext: "M.Sc. Data Science @ Philipps-Universität Marburg · Causal ML · Simulation"
 };
 

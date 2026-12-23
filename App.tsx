@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { PROJECTS, RESEARCH, FEATURED_IDS } from './constants';
 
 const FEATURED = FEATURED_IDS.map((id) => PROJECTS.find((p) => p.id === id)).filter((p): p is SystemProject => Boolean(p));
@@ -50,6 +50,7 @@ const App: React.FC = () => {
 
   // Lifted Modal State
   const [modalProject, setModalProject] = useState<SystemProject | null>(null);
+  const reduceMotion = useReducedMotion();
 
   // Toggle Theme Logic
   useEffect(() => {
@@ -182,6 +183,7 @@ const App: React.FC = () => {
           {/* Global Enhancements */}
           <CustomCursor />
           {!isSystemLocked && <ScrollProgress />}
+          <div className="ambient" aria-hidden="true" />
           <GlobalNeuralBackground theme={theme} />
           <ThemeToggle isDark={theme === 'dark'} toggle={toggleTheme} />
           
@@ -222,14 +224,16 @@ const App: React.FC = () => {
                 <div className="max-w-5xl mx-auto">
                     <h2 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white">Archive</h2>
                     <p className="mb-10 text-slate-600 dark:text-neutral-400">More projects, newest experiments and older work. Open one for the details and source.</p>
-                    <div className="grid gap-px bg-slate-200 dark:bg-neutral-800 sm:grid-cols-2 border border-slate-200 dark:border-neutral-800">
+                    <div className="grid gap-4 sm:grid-cols-2">
                         {ARCHIVE.map((project) => (
-                            <button key={project.id} id={project.id} type="button" onClick={() => setModalProject(project)}
-                                className="text-left p-6 bg-slate-50 dark:bg-black hover:bg-white dark:hover:bg-neutral-950 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">
+                            <motion.button key={project.id} id={project.id} type="button" onClick={() => setModalProject(project)}
+                                whileHover={reduceMotion ? undefined : { y: -3 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                                transition={{ type: 'spring', bounce: 0, duration: 0.35 }}
+                                className="mat-thin rounded-2xl text-left p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">
                                 <span className="block font-semibold text-slate-900 dark:text-white">{project.title}</span>
                                 <span className="block mt-1 text-sm text-slate-600 dark:text-neutral-400 line-clamp-2">{project.philosophy}</span>
                                 <span className="block mt-3 text-xs text-slate-500 dark:text-neutral-500">{project.techStack.slice(0, 3).join(' · ')}</span>
-                            </button>
+                            </motion.button>
                         ))}
                     </div>
                 </div>

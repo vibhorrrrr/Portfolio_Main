@@ -17,8 +17,8 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ activeId, onNavigate, onOpenGame }) => {
   return (
-    <div className="hidden lg:flex fixed left-0 top-0 h-screen w-64 flex-col justify-center pl-8 z-40 pointer-events-none">
-      <div className="pointer-events-auto flex flex-col h-full py-16">
+    <div className="hidden lg:flex fixed left-0 top-0 h-screen w-64 flex-col justify-center z-40 pointer-events-none">
+      <div className="pointer-events-auto flex flex-col h-[calc(100%-2rem)] my-4 ml-4 py-12 px-6 rounded-[28px] mat-thick">
           <div className="mb-auto">
             <div className="text-xs font-mono text-slate-500 dark:text-neutral-600 mb-8 tracking-widest uppercase border-b border-neutral-800 pb-2 inline-block">
             Vibhor Joshi [ARCHITECT]
