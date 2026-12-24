@@ -134,7 +134,7 @@ export default function NotebookApp() {
             <p className="note dock-note">my apps, more or less ↓</p>
             <Dock items={FEATURED} />
             <Sticker text="open to work in Germany" />
-            <a href="#live" className="sticky sticky-pink">6 of my sites are live: open them →</a>
+            <a href="#live" className="sticky sticky-pink">7 of my sites are live: open them →</a>
             <a href="https://pypi.org/project/twokey-agents/" className="sticky sticky-blue" target="_blank" rel="noreferrer">2 packages on PyPI this month</a>
           </div>
           <div className="effect" aria-live="polite" hidden={!split}>
@@ -165,14 +165,14 @@ export default function NotebookApp() {
 
         <section className="index band band-sun" aria-label="Overview">
           <TagSentence active={tag} onPick={pickTag} />
-          <Stats items={[['16', 'projects, from causal labs to a game'], ['6', 'live sites you can open'], ['2', 'packages on PyPI'], ['3', 'research papers']]} />
+          <Stats items={[['17', 'projects, from causal labs to a game'], ['7', 'live sites you can open'], ['2', 'packages on PyPI'], ['3', 'research papers']]} />
           <LiveStrip />
           <Filmstrip shots={SHOTS} />
         </section>
 
         <section id="live" className="live-sec band band-ink">
           <h2>Live right now</h2>
-          <p className="sec-sub">Six sites you can open and use today. Click one.</p>
+          <p className="sec-sub">Seven sites you can open and use today. Click one.</p>
           <LiveSites sites={LIVE_SITES} />
         </section>
 

@@ -70,6 +70,7 @@ export const ARCHIVE: { name: string; line: string; stack: string[]; url?: strin
     name: p.title, line: firstSentence(p.description), stack: p.techStack.slice(0, 4), url: p.repoUrl,
     img: ARCHIVE_IMAGES[p.id], tags: ARCHIVE_TAGS[p.id] ?? [], live: ARCHIVE_LIVE[p.id],
   })),
+  { name: 'PCOS screening companion (with SNOW2160)', line: '2023 guideline criteria with page citations, a calibrated estimate with an honest range, and quoted guidance; rebuilt from a friend\'s project after finding and fixing four bugs.', stack: ['Python', 'XGBoost', 'Streamlit'], url: 'https://github.com/vibhorrrrr/PCOS_Detection_System', live: 'https://pcos-companion.streamlit.app', img: '/notebook/archive/pcos.webp', tags: ['ml-testing', 'llms'] },
   { name: 'ContractIQ', line: 'Contract risk review in the browser: maps every clause and flags one-sided terms with verbatim evidence.', stack: ['TypeScript', 'Next.js'], url: 'https://github.com/vibhorrrrr/ContractIQ', live: 'https://contractiq-vibhor.vercel.app', img: ARCHIVE_IMAGES.contractiq, tags: ARCHIVE_TAGS.contractiq },
 ];
 
@@ -104,6 +105,7 @@ export const LIVE_SITES: { name: string; url: string; img: string; line: string;
   { name: 'Fintel', url: 'https://fintel-vibhor.vercel.app', img: '/notebook/live/fintel.webp', line: 'Quant research for every NIFTY 50 stock.', colors: ['#8ec5ff', '#3b6fd8'] },
   { name: 'ContractIQ', url: 'https://contractiq-vibhor.vercel.app', img: '/notebook/live/contractiq.webp', line: 'Find the clauses that quietly cost you.', colors: ['#a7e8c3', '#239a6b'] },
   { name: 'Omnitrix Chronicles', url: 'https://omnitrix-chronicles.vercel.app', img: '/notebook/live/omnitrix.webp', line: 'Roll the dice. Become the alien.', colors: ['#b8f36b', '#2d9c3c'] },
+  { name: 'PCOS screening companion', url: 'https://pcos-companion.streamlit.app', img: '/notebook/live/pcos.webp', line: 'Your answers against the 2023 guideline, live.', colors: ['#f4a6cd', '#b8457f'] },
 ];
 
 // Packages on PyPI; versions are read live.
