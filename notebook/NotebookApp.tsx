@@ -128,7 +128,7 @@ export default function NotebookApp() {
               <li>SecondOrder <span>splits a decision into its feedback loops</span></li>
               <li>Counterfactual Lab <span>what would have happened otherwise</span></li>
             </ul>
-            <p className="note n1">← flip the switch. n = 1, so treat the effect with care</p>
+            <p className="note n1">↓ flip the switch below. n = 1, so treat the effect with care</p>
           </div>
           <div className="hero-visual" hidden={split}>
             <p className="note dock-note">my apps, more or less ↓</p>
